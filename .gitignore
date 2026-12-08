@@ -1,0 +1,21 @@
+# Environments & Secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+secrets/
+credentials/
+
+# Python Cache & Artifacts
+__pycache__/
+*.pyc
+
+# Dependencies & Build Artifacts
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+

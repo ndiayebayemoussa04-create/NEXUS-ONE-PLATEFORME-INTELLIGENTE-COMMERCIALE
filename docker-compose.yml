@@ -1,0 +1,53 @@
+services:
+  nexus-core:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: nexus-one-core
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - DEMO_MODE=true
+      - AMD_VLLM_ENDPOINT=http://amd-vllm:8000/v1
+      - AMD_VLLM_MODEL=meta-llama/Llama-3.3-70B-Instruct
+      - EVOLUS_API_ENDPOINT=https://api.evolus.ai/v1
+    restart: unless-stopped
+    networks:
+      - nexus-network
+
+  # ============================================================================
+  # Optional: Local AMD ROCm vLLM container (requires AMD GPU /dev/kfd /dev/dri)
+  # Un-comment this block when deploying on an AMD Instinct or Radeon host
+  # ============================================================================
+  # amd-vllm:
+  #   image: rocm/vllm:rocm6.2_mi300_ubuntu22.04
+  #   container_name: nexus-one-amd-vllm
+  #   devices:
+  #     - /dev/kfd
+  #     - /dev/dri
+  #   group_add:
+  #     - video
+  #   ipc: host
+  #   cap_add:
+  #     - SYS_PTRACE
+  #   security_opt:
+  #     - seccomp=unconfined
+  #   ports:
+  #     - "8000:8000"
+  #   environment:
+  #     - TORCH_BLAS_PREFER_HIPBLASLT=1
+  #     - HSA_OVERRIDE_GFX_VERSION=11.0.0
+  #   command: >
+  #     python3 -m vllm.entrypoints.openai.api_server
+  #       --model meta-llama/Llama-3.3-70B-Instruct
+  #       --host 0.0.0.0
+  #       --port 8000
+  #       --dtype bfloat16
+  #       --gpu-memory-utilization 0.90
+  #   networks:
+  #     - nexus-network
+
+networks:
+  nexus-network:
+    driver: bridge

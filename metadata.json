@@ -1,0 +1,6 @@
+{
+  "name": "NEXUS ONE - Autonomous Commerce Intelligence Platform",
+  "description": "Autonomous commerce intelligence platform powered by AMD ROCm & vLLM open-weight LLMs, multi-agent RAG, Evolus workflow engine, and in-store computer vision.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
